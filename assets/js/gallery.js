@@ -52,30 +52,15 @@
       if (split._splitInited) return;
       split._splitInited = true;
 
-      const layerAfter = split.querySelector(".gallery__layer--after");
-      const divider    = split.querySelector(".gallery__divider");
-      const imgAfter   = layerAfter ? layerAfter.querySelector("img") : null;
-
-      if (!layerAfter || !divider) return;
-
       let pos        = 50;
       let isDragging = false;
       let startX     = 0;
       let startPos   = 50;
 
-      function syncImgWidth() {
-        if (imgAfter) imgAfter.style.width = split.offsetWidth + "px";
-      }
-
       function setPos(pct) {
         pos = Math.max(0, Math.min(100, pct));
-        layerAfter.style.width = pos + "%";
-        divider.style.left     = pos + "%";
+        split.style.setProperty("--split-pos", pos + "%");
       }
-
-      syncImgWidth();
-      setPos(50);
-      window.addEventListener("resize", syncImgWidth);
 
       // Mouse
       split.addEventListener("mousedown", (e) => {
@@ -138,6 +123,29 @@
     });
   });
 
+  // Zadrži Tab unutar otvorenog dijaloga
+  function trapTab(e, container) {
+    const items = Array.from(
+      container.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')
+    ).filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+
+    const first  = items[0];
+    const last   = items[items.length - 1];
+    const active = document.activeElement;
+
+    if (!container.contains(active)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   // ─── LIGHTBOX ────────────────────────────────────────────
   const lb = document.createElement("div");
   lb.id = "lb";
@@ -189,8 +197,10 @@
 
   let lbImages  = [];
   let lbCurrent = 0;
+  let lbOpener  = null;
 
-  function lbOpen(imgs, idx) {
+  function lbOpen(imgs, idx, opener) {
+    lbOpener  = opener || null;
     lbImages  = imgs;
     lbCurrent = idx;
     lbBuildThumbs();
@@ -202,7 +212,11 @@
 
   function lbClose_() {
     lb.classList.remove("is-open");
-    document.body.style.overflow = "";
+    // Ako je modal projekta otvoren ispod, pozadina ostaje zaključana
+    const modalOpen = modal && !modal.hasAttribute("hidden");
+    document.body.style.overflow = modalOpen ? "hidden" : "";
+    lbOpener?.focus({ preventScroll: true });
+    lbOpener = null;
   }
 
   function lbRender(dir) {
@@ -268,10 +282,13 @@
   lbPrev.addEventListener("click",  (e) => { e.stopPropagation(); lbPrev_(); });
   lbNext.addEventListener("click",  (e) => { e.stopPropagation(); lbNext_(); });
   lbClose.addEventListener("click", lbClose_);
-  lb.addEventListener("click", (e) => { if (e.target === lb) lbClose_(); });
+  lb.addEventListener("click", (e) => { if (!e.target.closest("img, button")) lbClose_(); });
 
   document.addEventListener("keydown", (e) => {
     if (!lb.classList.contains("is-open")) return;
+    // Modal projekta sluša iste tastere — ne sme da reaguje dok je lightbox otvoren
+    e.stopImmediatePropagation();
+    if (e.key === "Tab")        trapTab(e, lb);
     if (e.key === "Escape")     lbClose_();
     if (e.key === "ArrowLeft")  lbPrev_();
     if (e.key === "ArrowRight") lbNext_();
@@ -300,7 +317,15 @@
 
     slike.forEach((img, idx) => {
       img.style.cursor = "zoom-in";
-      img.addEventListener("click", () => lbOpen(imgs, idx));
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.addEventListener("click", () => lbOpen(imgs, idx, img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          lbOpen(imgs, idx, img);
+        }
+      });
     });
   }
 
@@ -316,9 +341,10 @@
   if (modal) {
     let visibleCards = [];
     let currentIdx   = 0;
+    let modalOpener  = null;
 
     function getVisibleCards() {
-      return Array.from(document.querySelectorAll(".projekat-card:not(.is-hidden)"));
+      return Array.from(document.querySelectorAll(".projekat-card:not(.is-hidden):not(.is-hiding)"));
     }
 
     function loadContent(projekatId) {
@@ -354,6 +380,9 @@
       document.body.style.overflow = "hidden";
       loadContent(projekatId);
       updateNav();
+
+      modalOpener = document.querySelector(`.projekat-card[data-id="${projekatId}"]`);
+      closeBtn?.focus({ preventScroll: true });
     }
 
     function goTo(idx) {
@@ -375,6 +404,8 @@
       modal.setAttribute("hidden", "");
       document.body.style.overflow = "";
       modalBody.innerHTML = "";
+      modalOpener?.focus({ preventScroll: true });
+      modalOpener = null;
     }
 
     pdPrev?.addEventListener("click", () => goTo(currentIdx - 1));
@@ -395,7 +426,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (modal.hasAttribute("hidden")) return;
-      if (lb.classList.contains("is-open")) return; // lightbox handles arrows
+      if (e.key === "Tab")        trapTab(e, modal);
       if (e.key === "Escape")     closeModal();
       if (e.key === "ArrowLeft")  goTo(currentIdx - 1);
       if (e.key === "ArrowRight") goTo(currentIdx + 1);
@@ -408,6 +439,13 @@
   const cards      = document.querySelectorAll(".projekat-card");
   const subRows    = document.querySelectorAll(".galerija-filter__row--usluge");
   const emptyEl    = document.getElementById("galerija-empty");
+
+  function cardMatches(card, tip, uslugaId) {
+    if (tip === "*") return true;
+    if (!(card.dataset.tip || "").split(" ").includes(tip)) return false;
+    if (uslugaId === "*") return true;
+    return (card.dataset.usluge || "").split(",").map((s) => s.trim()).includes(uslugaId);
+  }
 
   // ── 1. Filter count badges ──────────────────────────────
   const countsByTip = {};
@@ -429,19 +467,9 @@
   });
 
   subBtns.forEach((btn) => {
-    const tip    = btn.dataset.filter;
-    const usluga = btn.dataset.usluga;
-    let count = 0;
-
-    if (usluga === "*") {
-      count = countsByTip[tip] || 0;
-    } else {
-      cards.forEach((card) => {
-        const pTip    = card.dataset.tip    || "";
-        const pUsluge = (card.dataset.usluge || "").split(",").map((s) => s.trim());
-        if (pTip.split(" ").includes(tip) && pUsluge.includes(usluga)) count++;
-      });
-    }
+    const count = Array.from(cards).filter((card) =>
+      cardMatches(card, btn.dataset.filter, btn.dataset.usluga)
+    ).length;
 
     if (count > 0) {
       const badge = document.createElement("span");
@@ -473,41 +501,40 @@
   }
 
   // ── 3. Filter logic with empty state ───────────────────
+  let filterTimer = null;
+
   function filterProjects(tip, uslugaId) {
-    let visibleCount = 0;
+    // Novi klik poništava prethodno filtriranje koje je još u toku
+    clearTimeout(filterTimer);
 
-    cards.forEach((card) => {
-      const pTip    = card.dataset.tip    || "";
-      const pUsluge = card.dataset.usluge || "";
-      let show = false;
+    const all     = Array.from(cards);
+    const matched = all.filter((card) => cardMatches(card, tip, uslugaId));
+    const leaving = all.filter((card) =>
+      !matched.includes(card) && !card.classList.contains("is-hidden")
+    );
 
-      if (tip === "*") {
-        show = true;
-      } else if (uslugaId === "*") {
-        show = pTip.includes(tip);
-      } else {
-        show = pTip.includes(tip) && pUsluge.includes(uslugaId);
-      }
+    matched.forEach((card) => card.classList.remove("is-hiding"));
+    leaving.forEach((card) => card.classList.add("is-hiding"));
 
-      if (show) {
-        visibleCount++;
+    // Nove kartice ulaze tek kad stare izađu, da grid ne skače
+    filterTimer = setTimeout(() => {
+      leaving.forEach((card) => {
+        card.classList.add("is-hidden");
         card.classList.remove("is-hiding");
-        setTimeout(() => card.classList.remove("is-hidden"), 10);
-      } else {
-        card.classList.add("is-hiding");
-        setTimeout(() => {
-          card.classList.add("is-hidden");
-          card.classList.remove("is-hiding");
-        }, 300);
-      }
-    });
+      });
 
-    // Show/hide empty state after hide animation finishes
-    if (emptyEl) {
-      setTimeout(() => {
-        emptyEl.hidden = visibleCount > 0;
-      }, 320);
-    }
+      const entering = matched.filter((card) => card.classList.contains("is-hidden"));
+      entering.forEach((card) => {
+        card.classList.add("is-hiding");
+        card.classList.remove("is-hidden");
+      });
+      if (entering.length) {
+        void entering[0].offsetWidth; // reflow — pokreće fade-in
+        entering.forEach((card) => card.classList.remove("is-hiding"));
+      }
+
+      if (emptyEl) emptyEl.hidden = matched.length > 0;
+    }, leaving.length ? 300 : 0);
   }
 
   filterBtns.forEach((btn) => {

@@ -45,6 +45,7 @@
   border: 2px solid var(--color-primary);
   background: transparent;
   color: var(--color-primary);
+  font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
@@ -396,6 +397,7 @@
   border: 1px solid rgba(30, 61, 24, 0.15);
   background: transparent;
   color: var(--color-primary);
+  font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
@@ -458,9 +460,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-lg);
-  align-items: start;
+  align-items: baseline;
   margin-bottom: var(--space-xl);
 }
+
+/* Bez opisa naslov koristi celu širinu */
+.pd__header > :only-child { grid-column: 1 / -1; }
 
 @media (max-width: 640px) {
   .pd__header { grid-template-columns: 1fr; }
@@ -468,7 +473,8 @@
 
 .pd__naslov { margin-bottom: var(--space-xs); }
 .pd__datum  { display: block; margin-top: var(--space-xs); }
-.pd__opis   { padding-top: var(--space-sm); }
+.pd__opis > * { margin: 0; }
+.pd__opis > * + * { margin-top: var(--space-md); }
 
 /* Before/after inside modal */
 .pd__split-wrap {
@@ -487,11 +493,6 @@
 
 .pd__split-card .gallery__split {
   height: 340px;
-}
-
-.pd__split-card .gallery__layer--after img {
-  width: 100%;
-  max-width: none;
 }
 
 /* Image grid inside modal */
@@ -526,6 +527,11 @@
   transform: scale(1.05);
 }
 
+.pd__slika:focus-within:has(:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* ===== LIGHTBOX ===== */
 
 .lb {
@@ -537,13 +543,16 @@
   grid-template-columns: 64px 1fr 64px;
   align-items: center;
   opacity: 0;
+  visibility: hidden; /* zatvoren lightbox ne sme da prima Tab fokus */
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
 }
 
 .lb.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+  transition: opacity 0.3s ease;
 }
 
 /* Close */

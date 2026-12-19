@@ -11,6 +11,26 @@ $projekti_query = new WP_Query( [
     'orderby'        => 'date',
     'order'          => 'DESC',
 ] );
+
+// Najnoviji po datumu projekta; ako datum nije unet, koristi se datum objave.
+usort( $projekti_query->posts, function ( $a, $b ) {
+    $datum_a = get_post_meta( $a->ID, '_bastovan_datum', true ) ?: substr( $a->post_date, 0, 10 );
+    $datum_b = get_post_meta( $b->ID, '_bastovan_datum', true ) ?: substr( $b->post_date, 0, 10 );
+    return strcmp( $datum_b, $datum_a );
+} );
+
+// Koje kombinacije tip → usluga imaju bar jedan projekat.
+// Prazni filteri se ne prikazuju, a pojave se sami čim se doda prvi projekat.
+$popunjeni_filteri = [];
+foreach ( $projekti_query->posts as $projekat ) {
+    $tipovi_projekta = get_the_terms( $projekat, 'tip-usluge' );
+    if ( empty( $tipovi_projekta ) || is_wp_error( $tipovi_projekta ) ) continue;
+
+    $usluge_projekta = wp_parse_id_list( get_post_meta( $projekat->ID, '_bastovan_usluge', true ) );
+    foreach ( $tipovi_projekta as $tip ) {
+        $popunjeni_filteri[ $tip->slug ] = array_merge( $popunjeni_filteri[ $tip->slug ] ?? [], $usluge_projekta );
+    }
+}
 ?>
 
 <main class="galerija-page">
@@ -28,7 +48,12 @@ $projekti_query = new WP_Query( [
       <?php
       $tipovi = get_terms( [ 'taxonomy' => 'tip-usluge', 'hide_empty' => true ] );
 
-      if ( ! empty( $tipovi ) && ! is_wp_error( $tipovi ) ) : ?>
+      // hide_empty broji i usluge, pa se tipovi bez projekata izbacuju ovde
+      $tipovi = is_wp_error( $tipovi ) ? [] : array_filter( $tipovi, function ( $tip ) use ( $popunjeni_filteri ) {
+        return isset( $popunjeni_filteri[ $tip->slug ] );
+      } );
+
+      if ( ! empty( $tipovi ) ) : ?>
       <div class="galerija-filter">
 
         <div class="galerija-filter__row">
@@ -55,6 +80,9 @@ $projekti_query = new WP_Query( [
               'terms'    => $tip->slug,
             ] ],
           ] );
+          $usluge_tipa = array_filter( $usluge_tipa, function ( $usluga ) use ( $popunjeni_filteri, $tip ) {
+            return in_array( $usluga->ID, $popunjeni_filteri[ $tip->slug ], true );
+          } );
           if ( empty( $usluge_tipa ) ) continue;
         ?>
         <div class="galerija-filter__row galerija-filter__row--usluge"
@@ -108,10 +136,27 @@ $projekti_query = new WP_Query( [
           $nazivi   = wp_get_post_terms( $post_id, 'tip-usluge', [ 'fields' => 'names' ] );
           $data_tip = implode( ' ', $slugovi );
 
-          // Thumbnail: first gallery image → after → before
-          $thumb_id  = ! empty( $slike_ids ) ? trim( $slike_ids[0] )
-                     : ( $slika_posle_id ?: $slika_pre_id );
-          $thumb_url = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'bastovan-card' ) : '';
+          // Thumbnail: posle → prva slika galerije → pre (obrisane slike se preskaču)
+          $thumb_url = '';
+          foreach ( [ $slika_posle_id, trim( $slike_ids[0] ?? '' ), $slika_pre_id ] as $thumb_id ) {
+            $thumb_url = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'bastovan-card' ) : '';
+            if ( $thumb_url ) break;
+          }
+
+          // Opis: ručno unet odlomak, inače ceo tekst projekta (bez skraćivanja na 25 reči)
+          $opis = has_excerpt()
+                ? esc_html( get_the_excerpt() )
+                : wp_kses( strip_shortcodes( do_blocks( get_the_content() ) ), [
+                    'p'      => [],
+                    'br'     => [],
+                    'strong' => [],
+                    'em'     => [],
+                    'ul'     => [],
+                    'ol'     => [],
+                    'li'     => [],
+                    'a'      => [ 'href' => true, 'target' => true, 'rel' => true ],
+                  ] );
+          $opis = trim( wpautop( trim( $opis ) ) );
 
           $slika_pre_url   = $slika_pre_id   ? wp_get_attachment_image_url( $slika_pre_id,   'large' ) : '';
           $slika_posle_url = $slika_posle_id ? wp_get_attachment_image_url( $slika_posle_id, 'large' ) : '';
@@ -170,8 +215,8 @@ $projekti_query = new WP_Query( [
                   <span class="pd__datum text-eyebrow"><?php echo esc_html( $datum_fmt ); ?></span>
                 <?php endif; ?>
               </div>
-              <?php if ( get_the_excerpt() ) : ?>
-                <p class="pd__opis text-lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
+              <?php if ( $opis ) : ?>
+                <div class="pd__opis text-lead"><?php echo $opis; // escapovano iznad ?></div>
               <?php endif; ?>
             </div>
 

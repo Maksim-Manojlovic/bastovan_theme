@@ -91,27 +91,21 @@
   pointer-events: none;
 }
 
-/* PRE: uvek ispod, puna širina */
+/* PRE: gornji sloj, vidljiv levo od linije — JS menja --split-pos */
 .gallery__layer--before {
-  z-index: 1;
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--split-pos, 50%)) 0 0);
   background: linear-gradient(135deg, #c8b89a, #a89070);
 }
 
-/* POSLE: overlay na vrhu, width se menja JS-om */
+/* POSLE: donji sloj, otkriva se desno od linije */
 .gallery__layer--after {
-  z-index: 2;
-  width: 50%; /* JS menja ovo */
+  z-index: 1;
   background: linear-gradient(
     135deg,
     var(--color-primary-light),
     var(--color-primary)
   );
-  /* img unutar mora da ostane pune dimenzije */
-}
-
-.gallery__layer--after img {
-  width: 460px; /* = širina kartice, ostaje fiksno da ne bi se skupljala slika */
-  max-width: none;
 }
 
 /* LABELE */
@@ -135,7 +129,6 @@
 }
 
 .gallery__label--after {
-  /* Uvek zalepljena za desnu ivicu overlay-a */
   right: 12px;
   background: var(--color-primary);
   color: var(--color-white);
@@ -146,7 +139,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%; /* JS menja ovo */
+  left: var(--split-pos, 50%);
   width: 3px;
   background: var(--color-white);
   transform: translateX(-50%);
@@ -232,11 +225,6 @@
   /* Box niži na mobilnom da prati užu karticu — manje crop */
   .gallery__split {
     height: 300px;
-  }
-
-  /* Na mobilnom, img širina prati karticu */
-  .gallery__layer--after img {
-    width: 320px;
   }
 
   /* Disable swipe scroll on mobile — buttons only */

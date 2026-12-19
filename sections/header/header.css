@@ -153,6 +153,13 @@ body.admin-bar .site-header {
   display: inline-flex;
 }
 
+/* DESKTOP — isti bočni razmak kao .section, da sadržaj ne lepi za ivice */
+@media (min-width: 769px) {
+  .site-header {
+    padding: 0 5vw;
+  }
+}
+
 /* MOBILE NAV */
 @media (max-width: 768px) {
   .site-header__inner,

@@ -47,7 +47,7 @@ $projekti = get_posts( [
 
           <div class="gallery__split">
 
-            <!-- PRE: puna širina u pozadini -->
+            <!-- PRE: gornji sloj, vidljiv levo od linije -->
             <div class="gallery__layer gallery__layer--before">
               <?php if ( $slika_pre_url ) : ?>
                 <img src="<?php echo esc_url( $slika_pre_url ); ?>"
@@ -57,7 +57,7 @@ $projekti = get_posts( [
               <span class="gallery__label gallery__label--before">Pre</span>
             </div>
 
-            <!-- POSLE: overlay koji se sužava/širi prevlačenjem -->
+            <!-- POSLE: donji sloj, otkriva se desno od linije -->
             <div class="gallery__layer gallery__layer--after">
               <?php if ( $slika_posle_url ) : ?>
                 <img src="<?php echo esc_url( $slika_posle_url ); ?>"
