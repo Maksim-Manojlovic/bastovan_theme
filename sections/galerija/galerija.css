@@ -488,27 +488,60 @@
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
   width: 100%;
-  max-width: 560px;
-}
-
-.pd__split-card .gallery__split {
-  height: 340px;
+  max-width: 420px;
 }
 
 /* Image grid inside modal */
 .pd__gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
 @media (max-width: 640px) {
   .pd__gallery { grid-template-columns: repeat(2, 1fr); }
-  .pd__split-card .gallery__split { height: 240px; }
+}
+
+/* Desktop: slajder levo, naslov i opis desno, galerija ispod */
+@media (min-width: 900px) {
+  .projekat-detail:has(.pd__split-wrap) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .pd__split-wrap {
+    grid-area: 1 / 1;
+    margin-bottom: 0;
+  }
+
+  .pd__split-wrap .pd__split-card {
+    width: auto;
+  }
+
+  /* Ceo slajder staje u modal i na niskim ekranima */
+  .pd__split-wrap .gallery__split {
+    height: clamp(320px, calc(90vh - 140px), 560px);
+  }
+
+  .pd__header:has(+ .pd__split-wrap) {
+    grid-area: 1 / 2;
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .pd__header:has(+ .pd__split-wrap) .pd__opis {
+    margin-top: var(--space-lg);
+  }
+
+  .pd__gallery {
+    grid-column: 1 / -1;
+  }
 }
 
 .pd__slika {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-bg);

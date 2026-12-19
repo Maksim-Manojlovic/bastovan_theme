@@ -35,14 +35,6 @@
 
     track.addEventListener("scroll", updateBtns, { passive: true });
     updateBtns();
-
-    track.addEventListener("touchstart", (e) => {
-      if (!e.target.closest(".gallery__split")) e.preventDefault();
-    }, { passive: false });
-
-    track.addEventListener("touchmove", (e) => {
-      if (!e.target.closest(".gallery__split")) e.preventDefault();
-    }, { passive: false });
   }
 
   // ─── GALLERY SPLIT REVEAL ────────────────────────────────
@@ -77,7 +69,7 @@
       });
       window.addEventListener("mouseup", () => { isDragging = false; });
 
-      // Touch
+      // Touch — vertikalni pokret preuzima browser (touch-action: pan-y)
       let isSplitDragging = false;
       split.addEventListener("touchstart", (e) => {
         isSplitDragging = true;
@@ -86,14 +78,13 @@
       }, { passive: true });
       split.addEventListener("touchmove", (e) => {
         if (!isSplitDragging) return;
-        e.preventDefault();
         const rect  = split.getBoundingClientRect();
         const delta = ((e.touches[0].clientX - startX) / rect.width) * 100;
         setPos(startPos + delta);
-      }, { passive: false });
-      split.addEventListener("touchend", () => {
-        isSplitDragging = false;
       }, { passive: true });
+      ["touchend", "touchcancel"].forEach((type) => {
+        split.addEventListener(type, () => { isSplitDragging = false; }, { passive: true });
+      });
     });
   }
 

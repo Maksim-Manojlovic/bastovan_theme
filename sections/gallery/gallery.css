@@ -51,7 +51,7 @@
 /* CARD */
 .gallery__card {
   flex-shrink: 0;
-  width: 460px;
+  width: 360px; /* 3 kartice + 2 razmaka = 1120px kontejner */
   border-radius: var(--radius-lg);
   overflow: hidden;
   scroll-snap-align: start;
@@ -70,10 +70,11 @@
 /* SPLIT CONTAINER */
 .gallery__split {
   position: relative;
-  height: 360px;
+  aspect-ratio: 3 / 4; /* format fotografija sa telefona — bez sečenja */
   overflow: hidden;
   cursor: ew-resize;
   user-select: none;
+  touch-action: pan-y; /* vertikalno skroluje stranicu, horizontalno pomera liniju */
 }
 
 /* LAYERI — oba pune dimenzije */
@@ -222,13 +223,8 @@
     width: 320px;
   }
 
-  /* Box niži na mobilnom da prati užu karticu — manje crop */
-  .gallery__split {
-    height: 300px;
-  }
-
-  /* Disable swipe scroll on mobile — buttons only */
+  /* Kartice se listaju samo dugmadima; vertikalni skrol stranice ostaje */
   .gallery__track {
-    touch-action: none;
+    touch-action: pan-y;
   }
 }
