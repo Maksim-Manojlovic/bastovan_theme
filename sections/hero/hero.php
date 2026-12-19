@@ -14,7 +14,6 @@ $cta_url   = esc_url( $_hero['cta_url'] );
 $btn2_text = esc_html( $_hero['btn2_text'] );
 $btn2_url  = esc_url( $_hero['btn2_url'] );
 
-$tel = bastovan_get_contact( 'telefon' ) ?: '+381110000000';
 ?>
 
 <section class="hero" id="pocetna">
@@ -32,8 +31,6 @@ $tel = bastovan_get_contact( 'telefon' ) ?: '+381110000000';
   </div>
 
   <div class="hero__grain" aria-hidden="true"></div>
-
-  <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
 
   <div class="hero__inner container">
 

@@ -4,6 +4,6 @@
  */
 
 get_header();
-bastovan_section( 'usluge', [], true );
-bastovan_section( 'calculator', [], true );
+bastovan_section( 'usluge' );
+bastovan_section( 'calculator' );
 get_footer();

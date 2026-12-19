@@ -57,26 +57,3 @@ function bastovan_icon( $name, $class = '' ) {
     return '<span'.$class_attr.'>'.$icons[$name].'</span>';
 
 }
-
-
-add_filter( 'render_block_core/template-part', 'bastovan_override_template_parts', 10, 2 );
-
-function bastovan_override_template_parts( $block_content, $parsed_block ) {
-
-    if ( isset( $parsed_block['attrs']['slug'] ) ) {
-
-        if ( $parsed_block['attrs']['slug'] === 'header' ) {
-            ob_start();
-            get_template_part( 'header' );
-            return ob_get_clean();
-        }
-
-        if ( $parsed_block['attrs']['slug'] === 'footer' ) {
-            ob_start();
-            get_template_part( 'footer' );
-            return ob_get_clean();
-        }
-    }
-
-    return $block_content;
-}

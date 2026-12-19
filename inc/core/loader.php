@@ -1,65 +1,41 @@
 <?php
 
-if ( ! defined('ABSPATH') ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-/**
- * CORE
- */
+$bastovan_modules = [
+    // Core
+    'core/setup.php',
+    'core/helpers.php',
 
-require_once __DIR__.'/setup.php';
-require_once __DIR__.'/helpers.php';
+    // Content
+    'content/menus.php',
+    'content/post-types.php',
+    'content/taxonomies.php',
 
-/**
- * CONTENT
- */
+    // Sections
+    'sections/section-loader.php',
+    'sections/sections-registry.php',
 
-require_once __DIR__.'/../content/menus.php';
-require_once __DIR__.'/../content/post-types.php';
-require_once __DIR__.'/../content/taxonomies.php';
-require_once __DIR__.'/../content/sidebars.php';
+    // Admin
+    'admin/admin.php',
+    'admin/meta-boxes.php',
+    'admin/page-sections.php',
+    'admin/theme-options.php',
+    'admin/sections-images.php',
+    'admin/faq-texts.php',
+    'admin/hero-settings.php',
 
-/**
- * SECTIONS
- */
+    // Front-end
+    'performance/performance.php',
+    'assets/assets.php',
+    'navigation/class-nav-walker.php',
+    'shortcodes/shortcodes.php',
+];
 
-require_once __DIR__.'/../sections/section-loader.php';
-require_once __DIR__.'/../sections/sections-registry.php';
-require_once __DIR__.'/../sections/sections-cache.php';
+foreach ( $bastovan_modules as $bastovan_module ) {
+    require_once BASTOVAN_THEME_DIR . '/inc/' . $bastovan_module;
+}
 
-/**
- * ADMIN
- */
-
-require_once __DIR__.'/../admin/admin.php';
-require_once __DIR__.'/../admin/meta-boxes.php';
-require_once __DIR__.'/../admin/page-sections.php';
-require_once __DIR__.'/../admin/theme-options.php';
-require_once __DIR__.'/../admin/sections-images.php';
-require_once __DIR__.'/../admin/sections-texts.php';
-require_once __DIR__.'/../admin/faq-texts.php';
-require_once __DIR__.'/../admin/hero-settings.php';
-
-/**
- * PERFORMANCE
- */
-
-require_once __DIR__.'/../performance/performance.php';
-require_once __DIR__.'/../performance/cache-clear.php';
-
-/**
- * ASSETS
- */
-
-require_once __DIR__.'/../assets/assets.php';
-
-/**
- * NAVIGATION
- */
-
-require_once __DIR__.'/../navigation/class-nav-walker.php';
-
-/**
- * SHORTCODES
- */
-
-require_once __DIR__.'/../shortcodes/shortcodes.php';
+unset( $bastovan_modules, $bastovan_module );

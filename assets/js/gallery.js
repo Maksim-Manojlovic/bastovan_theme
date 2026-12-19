@@ -105,14 +105,8 @@
     });
   }
 
-  // ─── GALERIJA PROJEKTI SCROLL ────────────────────────────
-  document.querySelectorAll(".projekat__btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const t   = document.getElementById(btn.dataset.track);
-      const dir = btn.dataset.dir === "next" ? 500 : -500;
-      if (t) t.scrollBy({ left: dir, behavior: "smooth" });
-    });
-  });
+  // Ostatak fajla (lightbox, popup, filteri) treba samo stranici Galerija
+  if (!document.getElementById("pd-modal")) return;
 
   // Zadrži Tab unutar otvorenog dijaloga
   function trapTab(e, container) {

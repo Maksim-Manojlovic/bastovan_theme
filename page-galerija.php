@@ -4,5 +4,5 @@
  */
 
 get_header();
-bastovan_section( 'galerija', [], true );
+bastovan_section( 'galerija' );
 get_footer();

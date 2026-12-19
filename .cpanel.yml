@@ -1,4 +1,6 @@
 deployment:
   tasks:
     - export DOCROOT=/home/gradskib/public_html
+    # cp keeps files deleted from the repo; leftover block templates would still be used by WordPress
+    - rm -rf $DOCROOT/wp-content/themes/bastovan-final/templates
     - cp -r . $DOCROOT/wp-content/themes/bastovan-final/

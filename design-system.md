@@ -11,85 +11,61 @@
 tema/
 ├── assets/
 │   ├── css/
-│   │   ├── base/
-│   │   │   ├── tokens.css        ← CSS varijable (boje, font, spacing, radius)
-│   │   │   ├── reset.css         ← box-sizing, margin reset
-│   │   │   ├── typography.css    ← h1-h4, p, a, utility klase za tekst
-│   │   │   └── spacing.css       ← legacy (videti Poznati konflikti)
-│   │   ├── components/
-│   │   │   ├── buttons.css       ← .btn i sve varijante
-│   │   │   └── wpforms.css       ← WPForms stilizacija
-│   │   ├── layout/
-│   │   │   ├── container.css     ← .container (max-width: 1120px)
-│   │   │   ├── section.css       ← .section, .section-sm, .section-lg
-│   │   │   ├── flex.css          ← .flex, .items-*, .justify-*
-│   │   │   ├── grid.css          ← .grid, .gap-*
-│   │   │   └── stack.css         ← .stack-xs do .stack-xl
-│   │   ├── admin/
-│   │   │   └── admin-sections.css ← Admin UI za sections builder
-│   │   ├── base.css              ← Entry point — importuje sve iz base/, layout/, components/
-│   │   └── editor.css            ← Gutenberg editor stilovi
-│   ├── js/
-│   │   ├── main.js               ← Globalno: nav, smooth scroll, header shadow
-│   │   ├── gallery.js            ← Split reveal, scroll track, reviews, projekat filtracija
-│   │   ├── animations.js         ← IntersectionObserver animacije, accordion
-│   │   ├── calculator.js         ← Kalkulator cena (placeholder za buduću logiku)
+│   │   ├── base.css              ← Globalni stilovi: tokeni, reset, tipografija, layout, dugmad, WPForms
+│   │   ├── editor.css            ← Gutenberg editor stilovi
 │   │   └── admin/
-│   │       ├── admin-gallery.js  ← Media uploader, repeater, tip select
-│   │       └── sections-builder.js ← Sections builder drag & drop
-│   └── icons/
-│       ├── user.svg
-│       ├── mail.svg
-│       └── message.svg
+│   │       └── admin-sections.css ← Admin UI za meta boxove i sections builder
+│   └── js/
+│       ├── main.js               ← Globalno: nav, smooth scroll, FAQ/zone accordion, header
+│       ├── gallery.js            ← Pre/posle slajder, recenzije, galerija (popup, lightbox, filteri)
+│       ├── animations.js         ← Stranica Usluge: animacije i accordion
+│       └── admin/
+│           ├── admin-gallery.js  ← Projekat/Usluga: slike, tip usluge, stavke
+│           └── sections-builder.js ← Stranice: dodavanje i redosled sekcija
 ├── inc/
 │   ├── core/
-│   │   ├── loader.php            ← Učitava sve inc/ module
+│   │   ├── loader.php            ← Spisak modula koji se učitavaju
 │   │   ├── setup.php             ← Theme support, image sizes
 │   │   └── helpers.php           ← bastovan_get_contact(), bastovan_icon()
-│   ├── admin/
-│   │   ├── admin.php             ← Admin asset enqueue
-│   │   ├── meta-boxes.php        ← Meta boxovi za Usluga i Projekat CPT
-│   │   ├── page-sections.php     ← Sections builder meta box za Pages
-│   │   └── theme-options.php     ← Settings → Bastovan (telefon, email, adresa, social)
 │   ├── content/
 │   │   ├── menus.php             ← register_nav_menus
 │   │   ├── post-types.php        ← CPT: projekat, usluga
-│   │   ├── taxonomies.php        ← Taksonomija: tip-usluge
-│   │   └── sidebars.php          ← Widget areas (prazno za sada)
+│   │   └── taxonomies.php        ← Taksonomija: tip-usluge
+│   ├── sections/
+│   │   ├── section-loader.php    ← bastovan_section(), bastovan_sections()
+│   │   └── sections-registry.php ← Spisak sekcija i bastovan_current_sections()
+│   ├── assets/
+│   │   └── assets.php            ← CSS/JS na sajtu, samo za sekcije koje stranica ima
+│   ├── admin/
+│   │   ├── admin.php             ← CSS/JS u adminu
+│   │   ├── meta-boxes.php        ← Meta boxovi za Usluga i Projekat CPT
+│   │   ├── page-sections.php     ← Sections builder meta box za stranice
+│   │   ├── theme-options.php     ← Settings → Bastovan (telefon, email, adresa, social)
+│   │   ├── hero-settings.php     ← Tekstovi i slika za hero
+│   │   ├── sections-images.php   ← Tekstovi i slike za usluge na početnoj
+│   │   └── faq-texts.php         ← Pitanja i odgovori
 │   ├── navigation/
 │   │   └── class-nav-walker.php  ← Custom Walker za wp_nav_menu
 │   ├── performance/
-│   │   ├── performance.php       ← Disable emojis, clean wp_head, excerpt
-│   │   └── cache-clear.php       ← Briši section cache na save_post
-│   ├── sections/
-│   │   ├── section-loader.php    ← bastovan_section(), bastovan_sections()
-│   │   ├── sections-registry.php ← bastovan_get_available_sections()
-│   │   └── sections-cache.php    ← bastovan_section_cache()
+│   │   └── performance.php       ← Disable emojis, clean wp_head, excerpt
 │   └── shortcodes/
 │       └── shortcodes.php        ← [bastovan_kalkulator], [bastovan_btn]
-├── sections/
-│   ├── header/                   ← header.php + header.css
-│   ├── hero/                     ← hero.php + hero.css
-│   ├── intro/                    ← intro.php + intro.css
-│   ├── services/                 ← services.php + services.css
-│   ├── gallery/                  ← gallery.php + gallery.css
-│   ├── calculator/               ← calculator.php + calculator.css
-│   ├── reviews/                  ← reviews.php + reviews.css
-│   ├── contact/                  ← contact.php + contact.css
-│   ├── galerija/                 ← galerija.php + galerija.css (stranica)
-│   ├── usluge/                   ← usluge.php + usluge.css (stranica)
-│   └── footer/                   ← footer.php + footer.css
-├── templates/
-├── design-system.md
-├── footer.php                    ← Poziva bastovan_section('footer')
-├── functions.php                 ← Konstante + require loader.php
-├── header.php                    ← DOCTYPE, wp_head(), get_template_part header
-├── index.php
-├── page.php
-├── page-kontakt.php              ← Template: Kontakt
+├── sections/                     ← Svaka sekcija: <naziv>/<naziv>.php + <naziv>.css
+│   ├── header/, footer/          ← Na svakoj stranici
+│   ├── hero/, intro/, services/, calculator/, gallery/, faq/, reviews/, zone/
+│   ├── galerija/                 ← Stranica Galerija
+│   ├── usluge/                   ← Stranica Usluge
+│   └── contact/                  ← Stranica Kontakt
+├── 404.php                       ← Stranica nije pronađena
+├── index.php                     ← Pretraga, arhive
+├── page.php                      ← Obične stranice
+├── page-landing.php              ← Template: Landing Page (sekcije iz admina)
 ├── page-galerija.php             ← Template: Galerija
-├── page-landing.php              ← Template: Landing Page
+├── page-kontakt.php              ← Template: Kontakt
 ├── page-usluge.php               ← Template: Usluge
+├── header.php, footer.php
+├── functions.php                 ← Konstante (BASTOVAN_VERSION) + loader
+├── design-system.md
 ├── style.css                     ← WordPress tema header
 └── theme.json
 ```
@@ -98,7 +74,7 @@ tema/
 
 ## Tokeni (CSS varijable)
 
-Sve varijable su definisane u `assets/css/base/tokens.css` i dostupne globalno.
+Sve varijable su definisane u `assets/css/base.css` i dostupne globalno.
 
 ### Boje
 
@@ -266,34 +242,28 @@ Osnovna klasa `.btn` uvek ide sa jednom varijantom.
 <span class="text-eyebrow">Kategorija</span>  <!-- 12px, uppercase, tracking -->
 ```
 
-### Legacy klase (postepeno zameniti)
-
-| Legacy         | Zamena          |
-|----------------|-----------------|
-| `.lp-h2`       | `.heading-lg`   |
-| `.lp-eyebrow`  | `.text-eyebrow` |
-| `.lp-lead`     | `.text-lead`    |
-
 ---
 
 ## Sekcije
 
 Pozivaju se sa `bastovan_section('naziv')`.
-Dinamične sekcije pozivaju se sa `bastovan_section('naziv', [], true)` — no_cache.
+Tema ne kešira sekcije; keširanje stranica radi LiteSpeed na serveru.
 
-| Sekcija      | Opis                                    | No-cache |
-|--------------|-----------------------------------------|----------|
-| `header`     | Navigacija, logo, CTA                   | —        |
-| `hero`       | Hero sa slikom, stats, animacije        | —        |
-| `intro`      | O nama, checklist                       | —        |
-| `services`   | Grid usluga sa featured karticom        | —        |
-| `gallery`    | Before/after slider                     | —        |
-| `calculator` | Kalkulator cena                         | ✅       |
-| `reviews`    | Recenzije scroll                        | —        |
-| `contact`    | Kontakt forma                           | ✅       |
-| `galerija`   | Portfolio stranica sa filtracijom       | ✅       |
-| `usluge`     | Usluge stranica                         | ✅       |
-| `footer`     | Footer sa menijima i CTA                | ✅       |
+| Sekcija      | Opis                                  |
+|--------------|---------------------------------------|
+| `header`     | Navigacija, logo, CTA                 |
+| `hero`       | Hero sa slikom i dugmadima            |
+| `intro`      | O nama, checklist                     |
+| `services`   | Grid usluga sa featured karticom      |
+| `calculator` | Kalkulator cena (plugin bk-v9)        |
+| `gallery`    | Pre/posle slajder                     |
+| `faq`        | Pitanja i odgovori                    |
+| `reviews`    | Recenzije scroll                      |
+| `zone`       | Zone dolaska (trenutno se ne koristi) |
+| `contact`    | Kontakt forma                         |
+| `galerija`   | Portfolio stranica sa filtracijom     |
+| `usluge`     | Usluge stranica                       |
+| `footer`     | Footer sa menijima i CTA              |
 
 ---
 
@@ -310,9 +280,9 @@ Dinamične sekcije pozivaju se sa `bastovan_section('naziv', [], true)` — no_c
 
 1. Napravi `page-naziv.php` u rootu teme
 2. Dodaj `/* Template Name: Naziv */` komentar
-3. Pozovi `bastovan_section('naziv', [], true)` unutar `get_header()` / `get_footer()`
+3. Pozovi `bastovan_section('naziv')` unutar `get_header()` / `get_footer()`
 4. Napravi `sections/naziv/naziv.php` i `sections/naziv/naziv.css`
-5. Dodaj `naziv` u `$sections` array u `inc/assets/assets.php`
+5. Dodaj template u `bastovan_current_sections()` u `inc/sections/sections-registry.php` (tako se učitava CSS sekcije)
 6. U WP adminu: Pages → Add New → Template → Naziv → Publish
 
 ---
@@ -417,16 +387,4 @@ Svaka sekcija koristi ime sekcije kao BEM blok:
 
 ---
 
-## Poznati konflikti
-
-| Problem                                                                      | Status                                  |
-|------------------------------------------------------------------------------|-----------------------------------------|
-| `.container` definisan u `spacing.css` (1200px) i `container.css` (1120px)  | ⚠️ Obrisati definiciju iz `spacing.css` |
-| `.section` definisan u `spacing.css` i `section.css`                        | ⚠️ Obrisati definiciju iz `spacing.css` |
-| Dupli `a:focus-visible` u `typography.css`                                  | ⚠️ Obrisati duplikat                    |
-| `.lp-h2` ima `@apply: none` — invalid CSS                                   | ⚠️ Obrisati tu liniju                   |
-| `parts/header.html` i `parts/footer.html`                                   | ⚠️ Obrisati — zamenjeni PHP sekcijama   |
-
----
-
-*Poslednje ažuriranje: Mart 2026*
+*Poslednje ažuriranje: Decembar 2026*

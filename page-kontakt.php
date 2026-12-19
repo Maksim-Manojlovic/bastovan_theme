@@ -12,8 +12,8 @@ get_header();
 
 
 
-bastovan_section( 'contact', [], true );
-bastovan_section( 'calculator', [], true );
+bastovan_section( 'contact' );
+bastovan_section( 'calculator' );
 
 ?>
 
