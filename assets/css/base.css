@@ -82,11 +82,28 @@ a {
   transition: 0.2s;
 }
 
-a:hover { color: var(--color-primary-light); }
+/* :where() keeps specificity low, so .btn and other link classes keep their own colors */
+:where(a):hover { text-decoration: underline; }
 
-a:focus-visible {
-  outline: 2px solid var(--color-accent);
+/* White-green-white ring: visible on light, dark and photo backgrounds */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 .heading-xl {

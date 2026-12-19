@@ -120,7 +120,7 @@
 
 .footer__desc {
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.65);
   line-height: 1.75;
   max-width: 280px;
   font-weight: 300;
@@ -160,7 +160,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 20px;
   display: block;
 }
@@ -212,7 +212,7 @@
 
 .footer__contact-label {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.65);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   display: block;
@@ -247,7 +247,7 @@
 
 .footer__copy {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .footer__legal {
@@ -257,13 +257,13 @@
 
 .footer__legal a {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer__legal a:hover {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-white);
 }
 
 /* RESPONSIVE */

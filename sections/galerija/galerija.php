@@ -227,7 +227,7 @@ foreach ( $projekti_query->posts as $projekat ) {
                   <div class="gallery__layer gallery__layer--before">
                     <?php if ( $slika_pre_url ) : ?>
                       <img src="<?php echo esc_url( $slika_pre_url ); ?>"
-                           alt="Pre — <?php echo esc_attr( get_the_title() ); ?>"
+                           alt="Pre — <?php echo esc_attr( $naslov ); ?>"
                            loading="eager"
                            decoding="async">
                     <?php endif; ?>
@@ -236,7 +236,7 @@ foreach ( $projekti_query->posts as $projekat ) {
                   <div class="gallery__layer gallery__layer--after">
                     <?php if ( $slika_posle_url ) : ?>
                       <img src="<?php echo esc_url( $slika_posle_url ); ?>"
-                           alt="Posle — <?php echo esc_attr( get_the_title() ); ?>"
+                           alt="Posle — <?php echo esc_attr( $naslov ); ?>"
                            loading="eager"
                            decoding="async">
                     <?php endif; ?>

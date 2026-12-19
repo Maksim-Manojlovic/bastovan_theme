@@ -6,6 +6,9 @@
 (function () {
   "use strict";
 
+  const scrollMode = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
   // ─── GALLERY SCROLL (dugmad) ─────────────────────────────
   const track   = document.getElementById("gallery-track");
   const btnPrev = document.getElementById("gallery-prev");
@@ -27,10 +30,10 @@
     }
 
     btnNext.addEventListener("click", () => {
-      track.scrollBy({ left: getCardWidth(), behavior: "smooth" });
+      track.scrollBy({ left: getCardWidth(), behavior: scrollMode() });
     });
     btnPrev.addEventListener("click", () => {
-      track.scrollBy({ left: -getCardWidth(), behavior: "smooth" });
+      track.scrollBy({ left: -getCardWidth(), behavior: scrollMode() });
     });
 
     track.addEventListener("scroll", updateBtns, { passive: true });
@@ -52,6 +55,34 @@
       function setPos(pct) {
         pos = Math.max(0, Math.min(100, pct));
         split.style.setProperty("--split-pos", pos + "%");
+        handle?.setAttribute("aria-valuenow", Math.round(pos));
+        handle?.setAttribute("aria-valuetext", `Pre ${Math.round(pos)}%, posle ${Math.round(100 - pos)}%`);
+      }
+
+      // Tastatura i čitači ekrana — ručica je slider
+      const handle = split.querySelector(".gallery__split-icon");
+      if (handle) {
+        const opis = split.querySelector(".gallery__layer img")?.alt.replace(/^(Pre|Posle) — /, "");
+        handle.removeAttribute("aria-hidden");
+        handle.setAttribute("role", "slider");
+        handle.setAttribute("tabindex", "0");
+        handle.setAttribute("aria-label", "Uporedi pre i posle" + (opis ? " — " + opis : ""));
+        handle.setAttribute("aria-valuemin", "0");
+        handle.setAttribute("aria-valuemax", "100");
+        setPos(pos);
+
+        handle.addEventListener("keydown", (e) => {
+          const next = {
+            ArrowLeft: pos - 5, ArrowDown: pos - 5,
+            ArrowRight: pos + 5, ArrowUp: pos + 5,
+            PageDown: pos - 20, PageUp: pos + 20,
+            Home: 0, End: 100,
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          e.stopPropagation(); // strelice u popupu inače menjaju projekat
+          setPos(next);
+        });
       }
 
       // Mouse
@@ -98,10 +129,10 @@
 
   if (reviewsTrack && reviewsPrev && reviewsNext) {
     reviewsNext.addEventListener("click", () => {
-      reviewsTrack.scrollBy({ left: 380, behavior: "smooth" });
+      reviewsTrack.scrollBy({ left: 380, behavior: scrollMode() });
     });
     reviewsPrev.addEventListener("click", () => {
-      reviewsTrack.scrollBy({ left: -380, behavior: "smooth" });
+      reviewsTrack.scrollBy({ left: -380, behavior: scrollMode() });
     });
   }
 
@@ -258,7 +289,7 @@
       t.classList.toggle("is-active", i === lbCurrent);
     });
     const active = lbThumbs.querySelector(".lb__thumb.is-active");
-    if (active) active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (active) active.scrollIntoView({ behavior: scrollMode(), inline: "center", block: "nearest" });
   }
 
   function lbPrev_() { lbCurrent = (lbCurrent - 1 + lbImages.length) % lbImages.length; lbRender("prev"); }

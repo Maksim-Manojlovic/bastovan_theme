@@ -35,6 +35,7 @@ $projekti = get_posts( [
 
           $naziv    = get_the_title( $projekat );
           $lokacija = get_post_meta( $projekat->ID, '_bastovan_lokacija', true );
+          $opis_slike = $naziv ?: ( $lokacija ?: 'dvorište' ); // projekat može biti bez naslova
 
           $slika_pre_id   = get_post_meta( $projekat->ID, '_bastovan_slika_pre',   true );
           $slika_posle_id = get_post_meta( $projekat->ID, '_bastovan_slika_posle', true );
@@ -51,7 +52,7 @@ $projekti = get_posts( [
             <div class="gallery__layer gallery__layer--before">
               <?php if ( $slika_pre_url ) : ?>
                 <img src="<?php echo esc_url( $slika_pre_url ); ?>"
-                     alt="Pre — <?php echo esc_attr( $naziv ); ?>"
+                     alt="Pre — <?php echo esc_attr( $opis_slike ); ?>"
                      loading="lazy">
               <?php endif; ?>
               <span class="gallery__label gallery__label--before">Pre</span>
@@ -61,7 +62,7 @@ $projekti = get_posts( [
             <div class="gallery__layer gallery__layer--after">
               <?php if ( $slika_posle_url ) : ?>
                 <img src="<?php echo esc_url( $slika_posle_url ); ?>"
-                     alt="Posle — <?php echo esc_attr( $naziv ); ?>"
+                     alt="Posle — <?php echo esc_attr( $opis_slike ); ?>"
                      loading="lazy">
               <?php endif; ?>
               <span class="gallery__label gallery__label--after">Posle</span>

@@ -130,6 +130,26 @@ body.admin-bar .site-header {
   flex-shrink: 0;
 }
 
+/* TELEFON — samo mobilni, gde je .site-header__cta sakriven */
+.site-header__phone {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.site-header__phone-icon {
+  line-height: 0;
+}
+
+.site-header__phone svg {
+  fill: currentColor;
+}
+
 /* MOBILE TOGGLE */
 .site-header__toggle {
   display: none;
@@ -168,10 +188,24 @@ body.admin-bar .site-header {
     padding-right: 36px !important;
   }
 
+  .site-header__inner {
+    gap: var(--space-md);
+  }
+
+  .site-header__phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 44px da se pored telefona ne pritisne pogrešno dugme */
   .site-header__toggle {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
   }
 
   .site-nav {

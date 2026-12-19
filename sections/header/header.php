@@ -60,6 +60,15 @@ $telefon = bastovan_get_contact( 'telefon' );
       <?php endif; ?>
     </div>
 
+    <!-- TELEFON (mobilni) -->
+    <?php if ( $telefon ) : ?>
+      <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $telefon ) ); ?>"
+         class="site-header__phone"
+         aria-label="Pozovite <?php echo esc_attr( $telefon ); ?>">
+        <?php echo bastovan_icon( 'phone', 'site-header__phone-icon' ); ?>
+      </a>
+    <?php endif; ?>
+
     <!-- MOBILE TOGGLE -->
     <button class="site-header__toggle"
             id="nav-toggle"

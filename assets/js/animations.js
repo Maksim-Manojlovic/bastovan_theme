@@ -37,6 +37,9 @@
     });
   });
 
+  // Bez ulaznih animacija ako korisnik traži manje pokreta
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   // ─── ANIMACIJE: PRIMARNE USLUGE (slide in from sides) ────
   const rows = document.querySelectorAll(".usluga-row");
 

@@ -11,14 +11,9 @@
   const nav    = document.getElementById("site-nav");
 
   if (toggle && nav) {
-    const iconOpen  = toggle.querySelector(".toggle-icon--open");
-    const iconClose = toggle.querySelector(".toggle-icon--close");
-
     toggle.addEventListener("click", function () {
       const isOpen = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", isOpen);
-      if (iconOpen)  iconOpen.style.display  = isOpen ? "none" : "";
-      if (iconClose) iconClose.style.display = isOpen ? ""     : "none";
+      toggle.setAttribute("aria-expanded", isOpen); // CSS po ovome menja ikonicu
 
       document
         .getElementById("site-header")
@@ -29,8 +24,6 @@
       if (!nav.contains(e.target) && !toggle.contains(e.target)) {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
-        if (iconOpen)  iconOpen.style.display  = "";
-        if (iconClose) iconClose.style.display = "none";
         document.getElementById("site-header")
           ?.classList.remove("site-header--open");
       }
@@ -72,7 +65,8 @@
           window.pageYOffset -
           headerHeight -
           16;
-        window.scrollTo({ top, behavior: "smooth" });
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
       }
     });
   });
