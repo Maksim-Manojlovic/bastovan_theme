@@ -26,11 +26,12 @@ tema/
 │   ├── core/
 │   │   ├── loader.php            ← Spisak modula koji se učitavaju
 │   │   ├── setup.php             ← Theme support, image sizes
-│   │   └── helpers.php           ← bastovan_get_contact(), bastovan_icon()
+│   │   └── helpers.php           ← Kontakt podaci, linkovi ka kalkulatoru/kontaktu, ikonice
 │   ├── content/
 │   │   ├── menus.php             ← register_nav_menus
 │   │   ├── post-types.php        ← CPT: projekat, usluga
-│   │   └── taxonomies.php        ← Taksonomija: tip-usluge
+│   │   ├── taxonomies.php        ← Taksonomija: tip-usluge
+│   │   └── redirects.php         ← Pojedinačne usluge/projekti → Usluge/Galerija
 │   ├── sections/
 │   │   ├── section-loader.php    ← bastovan_section(), bastovan_sections()
 │   │   └── sections-registry.php ← Spisak sekcija i bastovan_current_sections()

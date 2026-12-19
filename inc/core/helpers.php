@@ -23,6 +23,31 @@ function bastovan_get_contact( $type = 'telefon' ) {
 
 
 /**
+ * Link ka kalkulatoru: skrol na istoj stranici ako ga stranica ima, inače početna
+ */
+
+function bastovan_calculator_url() {
+
+    return in_array( 'calculator', bastovan_current_sections(), true )
+        ? '#kalkulator'
+        : home_url( '/#kalkulator' );
+
+}
+
+
+/**
+ * Link ka kontakt stranici. Vrednost "#kontakt" iz admina vodi na /kontakt/,
+ * jer forma postoji samo tamo.
+ */
+
+function bastovan_contact_url( $url = '#kontakt' ) {
+
+    return $url === '#kontakt' ? home_url( '/kontakt/' ) : $url;
+
+}
+
+
+/**
  * SVG icon helper
  */
 

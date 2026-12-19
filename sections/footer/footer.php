@@ -13,7 +13,7 @@ $year      = date( 'Y' );
 $site_name = get_bloginfo( 'name' );
 ?>
 
-<footer class="footer" role="contentinfo" id="kontakt">
+<footer class="footer" role="contentinfo">
   <div class="container">
 
     <!-- CTA Banner -->
@@ -25,7 +25,7 @@ $site_name = get_bloginfo( 'name' );
       <div class="footer__cta-actions">
         <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $telefon ?: '+381110000000' ) ); ?>"
            class="btn btn--white">📞 Pozovite odmah</a>
-        <a href="<?php echo esc_url( home_url( '/kalkulator' ) ); ?>"
+        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>"
            class="btn btn--ghost">Izračunaj cenu</a>
       </div>
     </div>
@@ -36,8 +36,9 @@ $site_name = get_bloginfo( 'name' );
       <!-- Brend -->
       <div class="footer__brand">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer__logo">
-          <img src="https://gradskibastovan.rs/wp-content/uploads/2026/03/Gradski-bastovan-logo-01-2.webp"
-               alt="Gradski Baštovan" class="footer__logo-icon"
+          <img src="https://gradskibastovan.rs/wp-content/uploads/2026/03/Gradski-bastovan-logo-01-2-150x150.webp"
+               alt="" class="footer__logo-icon"
+               width="150" height="150"
                loading="lazy">
           <span class="footer__logo-text"><?php echo esc_html( $site_name ); ?></span>
         </a>

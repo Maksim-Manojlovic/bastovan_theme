@@ -57,7 +57,7 @@
 }
 
 .reviews__star {
-  color: var(--color-accent);
+  color: #b87900;
   font-size: var(--text-base);
 }
 

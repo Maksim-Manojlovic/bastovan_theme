@@ -4,13 +4,13 @@
  */
 
 get_header();
+?>
 
-$sections = get_post_meta(get_the_ID(),'_bastovan_sections',true);
+<main class="page-landing" id="main-content">
 
-if(!empty($sections)){
+<?php bastovan_sections( get_post_meta( get_the_ID(), '_bastovan_sections', true ) ); ?>
 
-    bastovan_sections($sections);
+</main>
 
-}
-
+<?php
 get_footer();

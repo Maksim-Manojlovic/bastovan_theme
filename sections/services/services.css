@@ -308,7 +308,9 @@
   }
 }
 .services__card--featured .services__desc {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: none;
+  margin-bottom: 24px;
 }
 
 /* LINK */
@@ -361,10 +363,13 @@
   .services__card-content {
     max-width: 65%;
   }
-  /* Kartice su šire na tabletu — smanji ilustraciju i overflow */
+  /* Ilustracija ima svoj prostor ispod opisa, da ne ide preko teksta */
   .services__card-img {
-    width: 55%;
+    width: min(55%, 200px);
     right: 0;
+  }
+  .services__card--img-icon:not(.services__card--split) .services__desc {
+    margin-bottom: 110px;
   }
   /* Split kartica — smanji padding da tekst ima više prostora */
   .services__card--split {
@@ -390,10 +395,11 @@
   .services__featured-bg::after {
     background: rgba(15, 40, 12, 0.72);
   }
-  /* Fiksuj overflow koji izlazi van viewport-a */
   .services__card-img {
-    right: 0;
-    width: 60%;
+    width: 150px;
+  }
+  .services__card--img-icon:not(.services__card--split) .services__desc {
+    margin-bottom: 80px;
   }
   /* Reset split kartice — tekst dobija punu širinu */
   .services__card--split {
@@ -405,9 +411,6 @@
 }
 
 @media (max-width: 480px) {
-  .services__card-img {
-    width: 50%;
-  }
   .services__card--img-icon {
     padding-top: 80px;
   }

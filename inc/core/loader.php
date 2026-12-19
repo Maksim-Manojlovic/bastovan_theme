@@ -13,6 +13,7 @@ $bastovan_modules = [
     'content/menus.php',
     'content/post-types.php',
     'content/taxonomies.php',
+    'content/redirects.php',
 
     // Sections
     'sections/section-loader.php',

@@ -51,4 +51,6 @@ $btn2_url  = esc_url( $_hero['btn2_url'] );
       </a>
     </div>
 
+  </div>
+
 </section>

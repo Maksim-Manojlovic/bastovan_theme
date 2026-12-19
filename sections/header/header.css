@@ -222,6 +222,11 @@ body {
   padding-top: 96px;
 }
 
+/* Linkovi ka delu stranice (#kalkulator) ne smeju da završe ispod headera */
+html {
+  scroll-padding-top: 88px;
+}
+
 body.admin-bar {
   padding-top: 128px; /* 96px header + 32px admin bar */
 }

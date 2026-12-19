@@ -72,6 +72,16 @@
   gap: 12px;
   flex-wrap: wrap;
   flex-shrink: 0;
+  position: relative;
+}
+
+/* Puna pozadina — beli tekst je nečitljiv na svetlom delu gradijenta */
+.footer__cta-actions .btn--ghost {
+  background: var(--color-primary);
+}
+
+.footer__cta-actions .btn--ghost:hover {
+  transform: translateY(-2px);
 }
 
 /* GRID */

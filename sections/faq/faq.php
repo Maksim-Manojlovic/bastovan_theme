@@ -71,7 +71,7 @@ $kolona2 = array_slice( $pitanja, 5 );
 
     <div class="faq__cta">
       <p class="faq__cta-text"><?php echo $ftx( 'cta_text' ); ?></p>
-      <a href="<?php echo esc_url( $ftx_raw( 'cta_url' ) ); ?>" class="btn btn--primary"><?php echo $ftx( 'cta_btn' ); ?></a>
+      <a href="<?php echo esc_url( bastovan_contact_url( $ftx_raw( 'cta_url' ) ) ); ?>" class="btn btn--primary"><?php echo $ftx( 'cta_btn' ); ?></a>
     </div>
 
   </div>

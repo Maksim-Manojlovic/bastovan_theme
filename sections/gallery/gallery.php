@@ -97,6 +97,10 @@ $projekti = get_posts( [
       <button class="gallery__btn" id="gallery-next" aria-label="Sledeća slika">→</button>
     </div>
 
+    <div class="gallery__cta">
+      <a href="<?php echo esc_url( home_url( '/galerija/' ) ); ?>" class="btn btn--green">Pogledajte celu galeriju →</a>
+    </div>
+
     <?php else : ?>
       <p style="text-align:center;color:var(--color-muted);">Projekti uskoro...</p>
     <?php endif; ?>

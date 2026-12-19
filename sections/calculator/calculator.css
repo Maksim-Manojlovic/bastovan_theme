@@ -4,6 +4,10 @@
   background: white;
   position: relative;
   overflow: hidden;
+
+  /* Plugin kalkulatora podrazumevano koristi sistemske fontove */
+  --bk-font-body: var(--font-body);
+  --bk-font-display: var(--font-heading);
 }
 
 .calc::before {
@@ -47,9 +51,21 @@
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
+/* Ukrasni brojevi u karticama plugina — naziv usluge ostaje čitljiv preko njih */
+.calc .bk-card-num {
+  mix-blend-mode: multiply;
+  font-variant-numeric: lining-nums;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .calc__header {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .calc .bk-card-num {
+    font-size: 56px;
   }
 }

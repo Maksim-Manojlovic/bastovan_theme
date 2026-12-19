@@ -217,6 +217,11 @@
   border-color: var(--color-primary);
 }
 
+.gallery__cta {
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
   .gallery__card {
