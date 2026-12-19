@@ -4,6 +4,9 @@
  * Reuse: get_template_part('sections/reviews/reviews')
  */
 
+// Google se pominje samo kad postoji link na profil (Podešavanja → Bastovan)
+$google_url = bastovan_get_contact( 'google_recenzije' );
+
 $recenzije = [
   [ 'tekst' => 'Đuka i ekipa su uradili fenomenalan posao sa mojim dvorištem. Stigli su na vreme, rade brzo i pedantno, a cena je potpuno fer. Preporučujem svima!', 'ime' => 'Petar ',               'lokacija' => 'Voždovac · Košenje trave',         'zvezde' => 5 ],
   [ 'tekst' => 'Zakažite ih odmah — nećete se pokajati. Živa ograda izgleda savršeno, a dvorište kao iz kataloga. Definitivno ćemo nastaviti saradnju.',            'ime' => 'Milica ',              'lokacija' => 'Zemun · Orezivanje ograde',        'zvezde' => 5 ],
@@ -17,7 +20,7 @@ $recenzije = [
   <div class="container">
 
     <div class="reviews__header stack-sm">
-      <div class="text-eyebrow">Google recenzije</div>
+      <div class="text-eyebrow"><?php echo $google_url ? 'Google recenzije' : 'Recenzije'; ?></div>
       <h2 class="heading-lg">Iskustvo naših klijenata</h2>
       <p class="text-lead">Poverenje gradimo jednim dvorištem u jednom trenutku.</p>
     </div>
@@ -54,6 +57,12 @@ $recenzije = [
       <button class="reviews__btn" id="reviews-prev" aria-label="Prethodna recenzija">←</button>
       <button class="reviews__btn" id="reviews-next" aria-label="Sledeća recenzija">→</button>
     </div>
+
+    <?php if ( $google_url ) : ?>
+    <div class="reviews__cta">
+      <a href="<?php echo esc_url( $google_url ); ?>" class="btn btn--green" target="_blank" rel="noopener noreferrer">Pogledajte recenzije na Google-u →</a>
+    </div>
+    <?php endif; ?>
 
   </div>
 </section>

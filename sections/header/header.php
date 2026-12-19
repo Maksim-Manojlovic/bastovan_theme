@@ -50,7 +50,7 @@ $telefon = bastovan_get_contact( 'telefon' );
       <?php if ( $telefon ) : ?>
         <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $telefon ) ); ?>"
            class="btn btn--green btn--sm">
-          📞 <?php echo esc_html( $telefon ); ?>
+          <?php echo bastovan_icon( 'phone' ); ?> <?php echo esc_html( $telefon ); ?>
         </a>
       <?php else : ?>
         <a href="<?php echo esc_url( home_url( '/kontakt' ) ); ?>"
@@ -65,7 +65,7 @@ $telefon = bastovan_get_contact( 'telefon' );
       <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $telefon ) ); ?>"
          class="site-header__phone"
          aria-label="Pozovite <?php echo esc_attr( $telefon ); ?>">
-        <?php echo bastovan_icon( 'phone', 'site-header__phone-icon' ); ?>
+        <?php echo bastovan_icon( 'phone' ); ?>
       </a>
     <?php endif; ?>
 

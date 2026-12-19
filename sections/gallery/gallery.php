@@ -80,11 +80,11 @@ $projekti = get_posts( [
               <div class="gallery__info-title"><?php echo esc_html( $naziv ); ?></div>
               <?php if ( $lokacija ) : ?>
               <div class="gallery__info-sub">
-                📍 <?php echo esc_html( $lokacija ); ?>
+                <?php echo bastovan_icon( 'location' ); ?> <?php echo esc_html( $lokacija ); ?>
               </div>
               <?php endif; ?>
             </div>
-            <div class="gallery__check" aria-hidden="true">✅</div>
+            <?php echo bastovan_icon( 'check', 'gallery__check' ); ?>
           </div>
 
         </div>

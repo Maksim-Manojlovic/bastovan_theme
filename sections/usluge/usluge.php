@@ -99,11 +99,11 @@ $sekundarne = get_posts( [
             <?php if ( $trajanje || $cena_od ) : ?>
             <div class="usluga-row__meta">
               <?php if ( $trajanje ) : ?>
-                <span class="usluga-meta-tag">⏱ <?php echo esc_html( $trajanje ); ?></span>
+                <span class="usluga-meta-tag"><?php echo bastovan_icon( 'clock' ); ?> <?php echo esc_html( $trajanje ); ?></span>
               <?php endif; ?>
               <?php if ( $cena_od ) : ?>
                 <span class="usluga-meta-tag">
-                  💰 od <?php echo esc_html( number_format( $cena_od, 0, ',', '.' ) ); ?> RSD
+                  od <?php echo esc_html( number_format( $cena_od, 0, ',', '.' ) ); ?> RSD
                   <?php if ( $cena_do ) : ?>
                     — <?php echo esc_html( number_format( $cena_do, 0, ',', '.' ) ); ?> RSD
                   <?php endif; ?>
@@ -112,7 +112,7 @@ $sekundarne = get_posts( [
             </div>
             <?php endif; ?>
 
-            <a href="#kalkulator" class="btn btn--green">Izračunaj cenu →</a>
+            <a href="#kalkulator" class="btn btn--green">Izračunajte cenu →</a>
 
             <?php if ( ! empty( $stavke ) ) : ?>
             <div class="usluga-accordion">
@@ -178,10 +178,10 @@ $sekundarne = get_posts( [
           <?php if ( $trajanje || $cena_od ) : ?>
           <div class="usluga-card__meta">
             <?php if ( $trajanje ) : ?>
-              <span class="usluga-meta-tag">⏱ <?php echo esc_html( $trajanje ); ?></span>
+              <span class="usluga-meta-tag"><?php echo bastovan_icon( 'clock' ); ?> <?php echo esc_html( $trajanje ); ?></span>
             <?php endif; ?>
             <?php if ( $cena_od ) : ?>
-              <span class="usluga-meta-tag">💰 od <?php echo esc_html( number_format( $cena_od, 0, ',', '.' ) ); ?> RSD</span>
+              <span class="usluga-meta-tag">od <?php echo esc_html( number_format( $cena_od, 0, ',', '.' ) ); ?> RSD</span>
             <?php endif; ?>
           </div>
           <?php endif; ?>

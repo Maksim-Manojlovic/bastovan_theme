@@ -182,9 +182,22 @@
 }
 
 .gallery__info-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--text-sm);
   color: var(--color-muted);
   margin-top: 2px;
+}
+
+.gallery__info-sub .icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gallery__info-sub .icon,
+.gallery__check {
+  color: var(--color-primary);
 }
 
 /* CONTROLS */

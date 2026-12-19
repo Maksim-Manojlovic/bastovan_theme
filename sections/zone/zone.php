@@ -100,7 +100,7 @@ $zone = [
 
     <div class="zone__footer">
       <p class="zone__footer-text">Niste sigurni koja je vaša zona? Kalkulator to obračunava automatski.</p>
-      <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="btn btn--outline">Izračunaj cenu →</a>
+      <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="btn btn--outline">Izračunajte cenu →</a>
     </div>
 
   </div>

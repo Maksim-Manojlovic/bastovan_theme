@@ -71,21 +71,6 @@
   box-shadow: 0 16px 48px rgba(30, 61, 24, 0.12);
 }
 
-/* DECORATIVE NUMBER */
-.services__num {
-  position: absolute;
-  top: var(--space-md);
-  right: var(--space-lg);
-  font-family: var(--font-heading);
-  font-size: 72px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -3px;
-  color: rgba(30, 61, 24, 0.06);
-  user-select: none;
-  pointer-events: none;
-}
-
 /* ICON */
 .services__icon {
   width: 48px;
@@ -394,6 +379,9 @@
   }
   .services__featured-bg::after {
     background: rgba(15, 40, 12, 0.72);
+  }
+  .services__link {
+    min-height: 44px;
   }
   .services__card-img {
     width: 150px;

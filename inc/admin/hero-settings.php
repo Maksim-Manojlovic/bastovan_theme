@@ -50,7 +50,7 @@ function bastovan_hero_defaults(): array {
         'img_bg'    => 0,
         'title'     => 'Profesionalno uređivanje <br><span>i održavanje dvorišta</span><br>Beograd',
         'subtitle'  => 'Brza, pouzdana i pristupačna usluga za vaše savršeno dvorište. Prepustite košenje, orezivanje i čišćenje nama.',
-        'cta_text'  => '🌿 Zatražite besplatnu procenu',
+        'cta_text'  => 'Zatražite besplatnu procenu',
         'cta_url'   => '#kalkulator',
         'btn2_text' => 'Naše usluge →',
         'btn2_url'  => '#usluge',

@@ -76,7 +76,7 @@ $tel = bastovan_get_contact( 'telefon' ) ?: '+381110000000';
 
       <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $tel ) ); ?>"
          class="btn btn--green">
-        📞 Pozovite nas
+        <?php echo bastovan_icon( 'phone' ); ?> Pozovite nas
       </a>
 
     </div>

@@ -142,14 +142,6 @@ body.admin-bar .site-header {
   flex-shrink: 0;
 }
 
-.site-header__phone-icon {
-  line-height: 0;
-}
-
-.site-header__phone svg {
-  fill: currentColor;
-}
-
 /* MOBILE TOGGLE */
 .site-header__toggle {
   display: none;
@@ -177,6 +169,15 @@ body.admin-bar .site-header {
 @media (min-width: 769px) {
   .site-header {
     padding: 0 5vw;
+  }
+
+  /* Veća površina za klik, linija ostaje uz tekst */
+  .site-nav__list a {
+    padding: 8px 0;
+  }
+
+  .site-nav__list a::after {
+    bottom: 2px;
   }
 }
 

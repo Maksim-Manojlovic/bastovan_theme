@@ -64,14 +64,13 @@ if ( $bg_type === 'color' && $bg_color ) {
           <h3 class="services__name"><?php echo $tx( 'featured_title', 'Planiranje dvorišta' ); ?></h3>
           <p class="services__desc"><?php echo nl2br( $tx( 'featured_desc', 'Besplatan izlazak na teren. Detaljno planiramo sadnju, košenje i ostale radove kako bismo osigurali najefikasniji rast biljaka i najbolje rezultate.' ) ); ?></p>
           <a href="<?php echo esc_url( bastovan_contact_url( $tx_raw( 'featured_link_url', '#kontakt' ) ) ); ?>" class="btn btn--white">
-            <?php echo $tx( 'featured_link_text', 'Zakaži besplatnu procenu' ); ?>
+            <?php echo $tx( 'featured_link_text', 'Zatražite besplatnu procenu' ); ?>
           </a>
         </div>
       </div>
 
       <!-- Košenje -->
       <div class="services__card services__card--img-icon">
-        <span class="services__num" aria-hidden="true">01</span>
         <?php if ($img_kosenje_i) : ?>
         <div class="services__icon services__icon--img">
           <img src="<?php echo esc_url($img_kosenje_i); ?>" alt="" aria-hidden="true">
@@ -80,7 +79,7 @@ if ( $bg_type === 'color' && $bg_color ) {
         <div class="services__accent" aria-hidden="true"></div>
         <h3 class="services__name"><?php echo $tx( 'kosenje_title', 'Košenje trave' ); ?></h3>
         <p class="services__desc"><?php echo nl2br( $tx( 'kosenje_desc', 'Brzo i pedantno košenje svih površina. Travnjak održavamo urednim, a pokošenu travu sakupljamo i odnosimo.' ) ); ?></p>
-        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunaj cenu →</a>
+        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunajte cenu →</a>
         <?php if ($img_kosenje_d) : ?>
         <div class="services__card-img" aria-hidden="true">
           <img src="<?php echo esc_url($img_kosenje_d); ?>" alt="">
@@ -90,7 +89,6 @@ if ( $bg_type === 'color' && $bg_color ) {
 
       <!-- Orezivanje -->
       <div class="services__card services__card--img-icon services__card--split">
-        <span class="services__num" aria-hidden="true">02</span>
         <?php if ($img_orez_i) : ?>
         <div class="services__icon services__icon--img">
           <img src="<?php echo esc_url($img_orez_i); ?>" alt="" aria-hidden="true">
@@ -99,7 +97,7 @@ if ( $bg_type === 'color' && $bg_color ) {
         <div class="services__accent" aria-hidden="true"></div>
         <h3 class="services__name"><?php echo $tx( 'orez_title', 'Orezivanje žive ograde i drveća' ); ?></h3>
         <p class="services__desc"><?php echo nl2br( $tx( 'orez_desc', 'Precizno oblikovanje za zdrav rast biljaka i estetski savršeno dvorište.' ) ); ?></p>
-        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunaj cenu →</a>
+        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunajte cenu →</a>
         <?php if ($img_orez_d) : ?>
         <div class="services__card-img" aria-hidden="true">
           <img src="<?php echo esc_url($img_orez_d); ?>" alt="">
@@ -109,7 +107,6 @@ if ( $bg_type === 'color' && $bg_color ) {
 
       <!-- Korov -->
       <div class="services__card services__card--img-icon">
-        <span class="services__num" aria-hidden="true">03</span>
         <?php if ($img_korov_i) : ?>
         <div class="services__icon services__icon--img">
           <img src="<?php echo esc_url($img_korov_i); ?>" alt="" aria-hidden="true">
@@ -128,7 +125,6 @@ if ( $bg_type === 'color' && $bg_color ) {
 
       <!-- Pranje -->
       <div class="services__card services__card--img-icon">
-        <span class="services__num" aria-hidden="true">04</span>
         <?php if ($img_pranje_i) : ?>
         <div class="services__icon services__icon--img">
           <img src="<?php echo esc_url($img_pranje_i); ?>" alt="" aria-hidden="true">
@@ -137,7 +133,7 @@ if ( $bg_type === 'color' && $bg_color ) {
         <div class="services__accent" aria-hidden="true"></div>
         <h3 class="services__name"><?php echo $tx( 'pranje_title', 'Pranje i čišćenje staza' ); ?></h3>
         <p class="services__desc"><?php echo nl2br( $tx( 'pranje_desc', 'Pranje pod visokim pritiskom — uklanjamo mahovinu i prljavštinu sa svih tvrdih podloga.' ) ); ?></p>
-        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunaj cenu →</a>
+        <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>" class="services__link">Izračunajte cenu →</a>
         <?php if ($img_pranje_d) : ?>
         <div class="services__card-img" aria-hidden="true">
           <img src="<?php echo esc_url($img_pranje_d); ?>" alt="">

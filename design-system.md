@@ -81,11 +81,11 @@ Sve varijable su definisane u `assets/css/base.css` i dostupne globalno.
 
 | Varijabla               | Vrednost   | Opis                  |
 |-------------------------|------------|-----------------------|
-| `--color-primary`       | `#2d5a27`  | Glavna zelena         |
-| `--color-primary-light` | `#4a8c42`  | Svetlija zelena       |
-| `--color-primary-dark`  | `#1e3d18`  | Tamnija zelena        |
-| `--color-accent`        | `#f4a623`  | Narandžasta — akcent  |
-| `--color-bg`            | `#f8f6f1`  | Pozadina stranice     |
+| `--color-primary`       | `#0c4734`  | Glavna zelena         |
+| `--color-primary-light` | `#cee07d`  | Limeta — samo na tamnoj pozadini (1.44:1 na beloj) |
+| `--color-primary-dark`  | `#0c4734`  | Ista kao primary      |
+| `--color-accent`        | `#cee07d`  | Ista kao primary-light |
+| `--color-bg`            | `#fffaf3`  | Pozadina stranice     |
 | `--color-white`         | `#ffffff`  | Bela                  |
 | `--color-text`          | `#1e1d1a`  | Glavni tekst          |
 | `--color-muted`         | `#6b6b6b`  | Sekundarni tekst      |
@@ -94,8 +94,8 @@ Sve varijable su definisane u `assets/css/base.css` i dostupne globalno.
 
 | Varijabla        | Vrednost                      |
 |------------------|-------------------------------|
-| `--font-heading` | `"Cormorant Garamond", serif` |
-| `--font-body`    | `"Outfit", sans-serif`        |
+| `--font-heading` | `"Playfair Display", serif`   |
+| `--font-body`    | `"DM Sans", sans-serif`       |
 
 ### Veličine teksta
 
@@ -352,7 +352,8 @@ Definisane u `inc/core/helpers.php` kroz `bastovan_icon( $name )`.
 | `message`     | WPForms textarea      |
 | `arrow-right` | Link arrows           |
 | `check`       | Checklist             |
-| `location`    | Adresa                |
+| `location`    | Adresa, lokacija projekta |
+| `clock`       | Radno vreme, trajanje usluge |
 
 SVG ikonice za WPForms inpute su kao inline data URI u `wpforms.css`.
 

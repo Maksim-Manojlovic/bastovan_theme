@@ -23,7 +23,7 @@ function bastovan_theme_options_page() {
 
         check_admin_referer( 'bastovan_options_nonce' );
 
-        $fields = [ 'telefon', 'email', 'adresa', 'instagram', 'facebook' ];
+        $fields = [ 'telefon', 'email', 'adresa', 'instagram', 'facebook', 'google_recenzije' ];
 
         foreach ( $fields as $field ) {
             update_option(
@@ -40,6 +40,7 @@ function bastovan_theme_options_page() {
     $adresa    = get_option( 'bastovan_adresa', '' );
     $instagram = get_option( 'bastovan_instagram', '' );
     $facebook  = get_option( 'bastovan_facebook', '' );
+    $google_recenzije = get_option( 'bastovan_google_recenzije', '' );
     ?>
     <div class="wrap">
         <h1><?php _e( 'Bastovan podešavanja', 'bastovan' ); ?></h1>
@@ -70,6 +71,12 @@ function bastovan_theme_options_page() {
                     <th><label for="bastovan_facebook">Facebook URL</label></th>
                     <td><input type="url" id="bastovan_facebook" name="bastovan_facebook"
                                value="<?php echo esc_attr( $facebook ); ?>" class="regular-text"></td>
+                </tr>
+                <tr>
+                    <th><label for="bastovan_google_recenzije">Google recenzije URL</label></th>
+                    <td><input type="url" id="bastovan_google_recenzije" name="bastovan_google_recenzije"
+                               value="<?php echo esc_attr( $google_recenzije ); ?>" class="regular-text">
+                        <p class="description">Link na Google profil. Bez linka sekcija se zove samo „Recenzije“.</p></td>
                 </tr>
             </table>
             <p class="submit">

@@ -24,9 +24,9 @@ $site_name = get_bloginfo( 'name' );
       </div>
       <div class="footer__cta-actions">
         <a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $telefon ?: '+381110000000' ) ); ?>"
-           class="btn btn--white">📞 Pozovite odmah</a>
+           class="btn btn--white"><?php echo bastovan_icon( 'phone' ); ?> Pozovite odmah</a>
         <a href="<?php echo esc_url( bastovan_calculator_url() ); ?>"
-           class="btn btn--ghost">Izračunaj cenu</a>
+           class="btn btn--ghost">Izračunajte cenu</a>
       </div>
     </div>
 
@@ -102,7 +102,7 @@ $site_name = get_bloginfo( 'name' );
         <span class="footer__col-title">Kontakt</span>
         <?php if ( $telefon ) : ?>
           <div class="footer__contact-item">
-            <div class="footer__contact-icon">📞</div>
+            <div class="footer__contact-icon"><?php echo bastovan_icon( 'phone' ); ?></div>
             <div>
               <span class="footer__contact-label">Telefon</span>
               <span class="footer__contact-val">
@@ -115,7 +115,7 @@ $site_name = get_bloginfo( 'name' );
         <?php endif; ?>
         <?php if ( $email ) : ?>
           <div class="footer__contact-item">
-            <div class="footer__contact-icon">✉️</div>
+            <div class="footer__contact-icon"><?php echo bastovan_icon( 'mail' ); ?></div>
             <div>
               <span class="footer__contact-label">Email</span>
               <span class="footer__contact-val">
@@ -127,7 +127,7 @@ $site_name = get_bloginfo( 'name' );
           </div>
         <?php endif; ?>
         <div class="footer__contact-item">
-          <div class="footer__contact-icon">🕐</div>
+          <div class="footer__contact-icon"><?php echo bastovan_icon( 'clock' ); ?></div>
           <div>
             <span class="footer__contact-label">Radno vreme</span>
             <span class="footer__contact-val">Pon–Sub: 07:00–20:00<br>Ned: Po dogovoru</span><br>
@@ -136,7 +136,7 @@ $site_name = get_bloginfo( 'name' );
         </div>
         <?php if ( $adresa ) : ?>
           <div class="footer__contact-item">
-            <div class="footer__contact-icon">📍</div>
+            <div class="footer__contact-icon"><?php echo bastovan_icon( 'location' ); ?></div>
             <div>
               <span class="footer__contact-label">Lokacija</span>
               <span class="footer__contact-val"><?php echo esc_html( $adresa ); ?></span>

@@ -154,7 +154,7 @@ function bastovan_services_page(): void {
         'Featured kartica — Planiranje dvorišta' => [
             [ 'featured_title',     'Naslov',        'text',     'Planiranje dvorišta' ],
             [ 'featured_desc',      'Opis',          'textarea', 'Besplatan izlazak na teren. Detaljno planiramo sadnju, košenje i ostale radove kako bismo osigurali najefikasniji rast biljaka i najbolje rezultate.' ],
-            [ 'featured_link_text', 'Tekst dugmeta', 'text',     'Zakaži besplatnu procenu' ],
+            [ 'featured_link_text', 'Tekst dugmeta', 'text',     'Zatražite besplatnu procenu' ],
             [ 'featured_link_url',  'URL dugmeta',   'text',     '#kontakt' ],
         ],
         'Kartica 01 — Košenje trave' => [

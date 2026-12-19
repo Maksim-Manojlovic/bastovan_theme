@@ -257,11 +257,14 @@
 .faq__answer {
   overflow: hidden;
   max-height: 0;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden; /* zatvoren odgovor ne čita čitač ekrana */
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.4s;
 }
 
 .faq__answer--open {
   max-height: 400px;
+  visibility: visible;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
 }
 
 .faq__answer p {
@@ -269,7 +272,6 @@
   font-size: var(--text-base);
   color: var(--color-muted);
   line-height: 1.85;
-  font-weight: 300;
   margin: 0;
   border-left: 2px solid var(--color-primary-light);
   padding-left: var(--space-md);

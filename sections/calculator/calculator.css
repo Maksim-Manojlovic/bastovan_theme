@@ -51,21 +51,22 @@
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
-/* Ukrasni brojevi u karticama plugina — naziv usluge ostaje čitljiv preko njih */
+/* Sekcija već ima naslov i opis, pa se zaglavlje plugina (drugi H1) ne prikazuje.
+   Brojevi na karticama nisu redosled — koraci 1-2-3 ostaju. */
+.calc .bk-hero,
 .calc .bk-card-num {
-  mix-blend-mode: multiply;
-  font-variant-numeric: lining-nums;
+  display: none;
+}
+
+/* Neaktivni koraci — plugin koristi #9ca3af, 2.5:1 na beloj */
+.calc .bk-progress-step:not(.active):not(.completed) .bk-step-dot,
+.calc .bk-progress-step:not(.active):not(.completed) .bk-step-label {
+  color: #595959;
 }
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .calc__header {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .calc .bk-card-num {
-    font-size: 56px;
   }
 }

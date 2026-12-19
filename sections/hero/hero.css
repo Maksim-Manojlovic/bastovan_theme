@@ -78,7 +78,6 @@
   color: rgba(255, 255, 255, 0.72);
   max-width: 560px;
   line-height: 1.8;
-  font-weight: 300;
   margin: 0 auto 44px;
   opacity: 0;
   animation: heroFadeUp 0.9s 0.54s ease forwards;

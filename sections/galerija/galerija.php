@@ -198,7 +198,7 @@ foreach ( $projekti_query->posts as $projekat ) {
                 <?php endif; ?>
               </div>
 
-              <span class="projekat-card__cta">Pogledaj projekat →</span>
+              <span class="projekat-card__cta">Pogledajte projekat →</span>
             </div>
 
           </article>

@@ -13,7 +13,7 @@ add_shortcode( 'bastovan_kalkulator', 'bastovan_kalkulator_shortcode' );
 function bastovan_kalkulator_shortcode( $atts ) {
 
     $atts = shortcode_atts([
-        'naslov' => 'Izracunaj cenu',
+        'naslov' => 'Izračunajte cenu',
         'podnaslov' => 'Unesite podatke i dobijte okvirnu cenu'
     ], $atts );
 
@@ -54,7 +54,7 @@ function bastovan_btn_shortcode( $atts ) {
 
     $atts = shortcode_atts([
         'url' => '#',
-        'text' => 'Saznaj vise',
+        'text' => 'Saznajte više',
         'stil' => 'primary',
         'size' => '',
         'nova_kartica' => 'ne'

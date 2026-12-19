@@ -64,7 +64,6 @@
 .footer__cta-sub {
   font-size: var(--text-base);
   color: rgba(255, 255, 255, 0.75);
-  font-weight: 300;
 }
 
 .footer__cta-actions {
@@ -123,7 +122,6 @@
   color: rgba(255, 255, 255, 0.65);
   line-height: 1.75;
   max-width: 280px;
-  font-weight: 300;
 }
 
 .footer__social {
@@ -171,10 +169,11 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2px;
 }
 
 .footer__links a {
+  min-height: 28px;
   font-size: var(--text-sm);
   color: rgba(255, 255, 255, 0.65);
   text-decoration: none;
@@ -206,8 +205,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  color: var(--color-primary-light);
   flex-shrink: 0;
+}
+
+.footer__contact-icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .footer__contact-label {
@@ -226,6 +230,9 @@
 }
 
 .footer__contact-val a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
@@ -256,6 +263,9 @@
 }
 
 .footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.65);
   text-decoration: none;
@@ -314,6 +324,19 @@
   }
   .footer__desc {
     max-width: 100%;
+  }
+  /* Dodirne površine od 44px */
+  .footer__links {
+    gap: 0;
+  }
+  .footer__links a,
+  .footer__contact-val a,
+  .footer__legal a {
+    min-height: 44px;
+  }
+  .footer__social-link {
+    width: 44px;
+    height: 44px;
   }
   .footer__bottom {
     flex-direction: column;

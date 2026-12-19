@@ -185,6 +185,12 @@ button:focus-visible,
 .gap-lg { gap: var(--space-lg); }
 .gap-xl { gap: var(--space-xl); }
 
+/* ===== ICONS (bastovan_icon) ===== */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 /* ===== BUTTONS ===== */
 .btn {
   display: inline-flex;

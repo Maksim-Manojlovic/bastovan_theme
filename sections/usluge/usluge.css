@@ -223,6 +223,11 @@
   font-weight: 600;
 }
 
+.usluga-meta-tag .icon svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* SEKUNDARNE — grid */
 .usluge-sekundarne {
   background: var(--color-bg);
